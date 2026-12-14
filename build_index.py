@@ -27,6 +27,17 @@ def top_items(text, href):
     return items
 
 
+def covered_range(d):
+    """The digest covers the 7 days before its run date, e.g. Dec 14 -> December 7-13, 2026."""
+    start = d - datetime.timedelta(days=7)
+    end = d - datetime.timedelta(days=1)
+    if start.year != end.year:
+        return f"{start:%B} {start.day}, {start.year} \u2013 {end:%B} {end.day}, {end.year}"
+    if start.month != end.month:
+        return f"{start:%B} {start.day} \u2013 {end:%B} {end.day}, {end.year}"
+    return f"{start:%B} {start.day}\u2013{end.day}, {end.year}"
+
+
 def main():
     digests = []
     for f in HERE.iterdir():
@@ -38,14 +49,14 @@ def main():
     rows = []
     for date, f in digests:
         d = datetime.date.fromisoformat(date)
-        label = f"{d:%B} {d.day}, {d.year}"
+        label = covered_range(d)
         href = quote(f.name)
         tops = top_items(f.read_text(encoding="utf-8"), href)
         li = "".join(
             f'<li><a href="{html.escape(link)}">{html.escape(t)}</a></li>' for t, link in tops
         )
         rows.append(
-            f'<li class="week"><h2><a href="{href}">Week of {label}</a></h2>'
+            f'<li class="week"><h2><a href="{href}">{label}</a></h2>'
             + (f"<p class=\"m\">Top 3 this week:</p><ol>{li}</ol>" if li else "")
             + "</li>"
         )
