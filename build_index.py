@@ -82,6 +82,7 @@ ol li{{margin:.25rem 0}}
 </head>
 <body>
 <main>
+<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:1.25rem;padding-bottom:.5rem;margin-bottom:1rem;border-bottom:1px solid #8888"><a href="index.html" aria-current="page">Media Digest</a><a href="https://kevinripka-uiowa.github.io/media-timeline/ai.html">AI Timeline</a></nav>
 <h1>Media Digest</h1>
 <p class="m">A weekly digest of news on journalism, strategic communication, design software, AI models, AI in media making, and ethics, copyright, and labeling. Newest first.</p>
 <ul class="weeks">
