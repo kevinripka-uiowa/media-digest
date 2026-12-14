@@ -55,7 +55,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI &amp; Media Digest</title>
+<title>Media Digest</title>
 <style>
 :root{{--bg:#fff;--fg:#1a1a1a;--m:#4a4a4a;--lk:#0b4f9c;--bd:#ccc}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#161616;--fg:#eee;--m:#bbb;--lk:#8ec1ff;--bd:#444}}}}
@@ -71,7 +71,7 @@ ol li{{margin:.25rem 0}}
 </head>
 <body>
 <main>
-<h1>AI &amp; Media Digest</h1>
+<h1>Media Digest</h1>
 <p class="m">A weekly digest of news on journalism, strategic communication, design software, AI models, AI in media making, and ethics, copyright, and labeling. Newest first.</p>
 <ul class="weeks">
 {chr(10).join(rows)}
