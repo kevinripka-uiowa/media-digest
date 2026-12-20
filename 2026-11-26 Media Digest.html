@@ -50,9 +50,123 @@
 </style>
 </head>
 <body>
+<!-- site-header -->
+<style>
+/* kevinripka.com header (added by build_index.py) */
+html{padding-top:var(--kr-h,56px);scroll-padding-top:calc(var(--kr-h,56px) + 12px)}
+.kr-top{--kr-bg:#fff;--kr-fg:#111;--kr-red:#E4002B;--kr-blue:#002FA7;position:fixed;top:0;left:0;right:0;z-index:35;display:grid;grid-template-columns:repeat(12,1fr);column-gap:20px;align-items:baseline;
+  padding:18px 40px 14px;background:var(--kr-bg);border-bottom:1px solid var(--kr-fg);color:var(--kr-fg);
+  font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-align:left}
+@media (prefers-color-scheme:dark){.kr-top{--kr-bg:#161616;--kr-fg:#eee;--kr-red:#ff4d6a;--kr-blue:#8ec1ff}}
+.kr-top a{color:inherit;text-decoration:none}
+.kr-top a:focus-visible,.kr-top button:focus-visible{outline:3px solid var(--kr-blue);outline-offset:2px}
+.kr-top .kr-name{grid-column:1 / 5;font-weight:700}
+.kr-top nav{grid-column:5 / 13;display:flex;flex-wrap:wrap;gap:4px 28px;font-size:14px;margin:0;padding:0;border:0}
+.kr-top nav a:hover{color:var(--kr-red)}
+.kr-top nav a[aria-current="page"]{color:var(--kr-red);font-weight:700}
+.kr-dd{position:relative}
+.kr-dd-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;line-height:inherit}
+.kr-dd-btn::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.45em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.25em) rotate(45deg);transition:transform .15s}
+.kr-dd.open .kr-dd-btn::after{transform:translateY(-.02em) rotate(-135deg)}
+.kr-dd-btn:hover,.kr-dd.open .kr-dd-btn,.kr-dd-btn[aria-current]{color:var(--kr-red)}
+.kr-dd-btn[aria-current]{font-weight:700}
+.kr-dd-menu{display:none;position:absolute;z-index:40;top:100%;right:-16px;margin-top:10px;min-width:max-content;flex-direction:column;background:var(--kr-bg);border:1px solid var(--kr-fg);padding:6px 0}
+.kr-dd-menu a{padding:7px 16px}
+.kr-dd.open .kr-dd-menu,html:not(.kr-dd-js) .kr-dd:hover .kr-dd-menu,html:not(.kr-dd-js) .kr-dd:focus-within .kr-dd-menu{display:flex}
+.kr-menu-btn{display:none}
+@media (max-width:760px){
+  .kr-top{padding:18px 20px 14px}
+  .kr-top nav{grid-column:1 / 13;margin-top:6px;gap:4px 18px}
+  .kr-has-menu .kr-top{align-items:center;padding-top:14px;padding-bottom:12px}
+  .kr-has-menu .kr-top .kr-name{grid-column:1 / 11;grid-row:1;position:relative;z-index:31}
+  .kr-has-menu .kr-menu-btn{display:block;grid-column:11 / 13;grid-row:1;justify-self:end;position:relative;z-index:31;
+    width:44px;height:36px;margin-right:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+  .kr-menu-btn .kr-mb{position:absolute;left:8px;right:8px;height:3px;background:currentColor;transition:transform .2s,top .2s}
+  .kr-menu-btn .kr-mb:nth-child(1){top:11px}
+  .kr-menu-btn .kr-mb:nth-child(2){top:22px}
+  .kr-menu-open .kr-menu-btn .kr-mb:nth-child(1){top:16px;transform:rotate(45deg)}
+  .kr-menu-open .kr-menu-btn .kr-mb:nth-child(2){top:16px;transform:rotate(-45deg)}
+  .kr-has-menu .kr-top nav{position:fixed;inset:0;z-index:30;margin:0;background:var(--kr-bg);
+    display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;padding:88px 20px 40px;overflow-y:auto;
+    font-size:clamp(34px,10vw,56px);font-weight:700;letter-spacing:-.035em;line-height:1;visibility:hidden;opacity:0}
+  .kr-has-menu .kr-top nav a{border-top:1px solid var(--kr-fg);padding:14px 0 18px}
+  .kr-menu-open .kr-top nav{visibility:visible;opacity:1;transition:opacity .15s}
+  .kr-menu-open,.kr-menu-open body{overflow:hidden}
+  .kr-has-menu .kr-top nav .kr-dd{border-top:1px solid var(--kr-fg);border-bottom:1px solid var(--kr-fg)}
+  .kr-has-menu .kr-top nav .kr-dd-btn{display:block;width:100%;text-align:left;padding:14px 0 18px;font-weight:700;letter-spacing:-.035em;cursor:default;color:inherit}
+  .kr-has-menu .kr-top nav .kr-dd-btn::after{display:none}
+  .kr-has-menu .kr-top nav .kr-dd-menu{display:flex;position:static;margin:0 0 14px;border:0;padding:0 0 0 .6em;font-size:.6em;background:none}
+  .kr-has-menu .kr-top nav .kr-dd-menu a{border-top:0;padding:8px 0}
+}
+@media (prefers-reduced-motion:reduce){.kr-has-menu .kr-top nav,.kr-menu-btn .kr-mb,.kr-dd-btn::after{transition:none}}
+</style>
+<header class="kr-top">
+  <a class="kr-name" href="https://kevinripka.com/">Kevin Ripka</a>
+  <nav aria-label="Main" id="kr-nav">
+    <a href="https://kevinripka.com/ai/">AI in Media Education</a>
+    <a href="https://kevinripka.com/teaching/">Teaching</a>
+    <a href="https://kevinripka.com/work/">Work</a>
+    <a href="https://kevinripka.com/about/">About</a>
+    <div class="kr-dd">
+      <button type="button" class="kr-dd-btn" aria-expanded="false" aria-controls="kr-updates" aria-current="true">AI &amp; Media Updates</button>
+      <div class="kr-dd-menu" id="kr-updates">
+        <a href="https://kevinripka-uiowa.github.io/media-and-ai/timeline.html">AI timeline</a>
+        <a href="https://kevinripka-uiowa.github.io/media-and-ai/guide.html">AI tools &amp; models</a>
+        <a href="index.html">Media digest</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<script>
+(function () {
+  var top = document.querySelector('.kr-top'); if (!top) return;
+  var nav = top.querySelector('nav'), root = document.documentElement, phone = matchMedia('(max-width: 760px)');
+  // keep the page below the fixed header, whatever height it wraps to
+  function fit() { root.style.setProperty('--kr-h', top.offsetHeight + 'px'); }
+  fit(); addEventListener('resize', fit);
+  // phones: a button opens the nav as a full-screen overlay
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'kr-menu-btn';
+  btn.setAttribute('aria-controls', nav.id); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu');
+  btn.innerHTML = '<span class="kr-mb"></span><span class="kr-mb"></span>';
+  top.appendChild(btn); root.classList.add('kr-has-menu'); fit();
+  function isOpen() { return root.classList.contains('kr-menu-open'); }
+  function setMenu(open) {
+    root.classList.toggle('kr-menu-open', open);
+    btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (open) nav.querySelector('a').focus();
+  }
+  btn.addEventListener('click', function () { setMenu(!isOpen()); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { setMenu(false); btn.focus(); }
+    if (e.key === 'Tab') {
+      var items = [].slice.call(nav.querySelectorAll('a, button')).filter(function (el) { return el.offsetParent; }).concat(btn);
+      var i = items.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+    }
+  });
+  phone.addEventListener('change', function (m) { if (!m.matches) setMenu(false); fit(); });
+  // "AI & Media Updates" dropdown: opens on click; on phones it always stays open
+  var dd = top.querySelector('.kr-dd'), b = dd.querySelector('.kr-dd-btn');
+  root.classList.add('kr-dd-js');
+  function setDd(open) { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open || phone.matches)); }
+  setDd(false);
+  phone.addEventListener('change', function () { setDd(false); });
+  b.addEventListener('click', function () { if (!phone.matches) setDd(!dd.classList.contains('open')); });
+  dd.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); setDd(false); b.focus(); }
+  });
+  dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) setDd(false); });
+  document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
+})();
+</script>
+<!-- /site-header -->
 <main>
 
-<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:1.25rem;padding-bottom:.5rem;margin-bottom:1rem;border-bottom:1px solid #8888"><a href="index.html">Media Digest</a><a href="https://kevinripka-uiowa.github.io/media-timeline/ai.html">AI Timeline</a></nav><h1>Media Digest, November 19–25, 2026</h1>
+<h1>Media Digest, November 19–25, 2026</h1>
 <p class="range">Items published November 19–25, 2026</p>
 
 <section class="top" aria-labelledby="top3">
