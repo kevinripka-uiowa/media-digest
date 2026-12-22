@@ -12,6 +12,8 @@ from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2}) Media Digest\.html$")
+# Special issues: "YYYY-MM-DD Special Digest - Topic.html", listed by their <title>
+SPECIAL = re.compile(r"^(\d{4}-\d{2}-\d{2}) Special Digest - .+\.html$")
 
 # The kevinripka.com header, as on the website and on the AI timeline and AI tools
 # pages (media-and-ai/make_site.py). Change the labels in all three places together.
@@ -184,7 +186,7 @@ def covered_range(d):
 def main():
     digests = []
     for f in HERE.iterdir():
-        m = PATTERN.match(f.name)
+        m = PATTERN.match(f.name) or SPECIAL.match(f.name)
         if m:
             digests.append((m.group(1), f))
     digests.sort(reverse=True)
@@ -192,9 +194,13 @@ def main():
     rows = []
     for date, f in digests:
         d = datetime.date.fromisoformat(date)
-        label = covered_range(d)
+        special = SPECIAL.match(f.name)
         href = quote(f.name)
         text = f.read_text(encoding="utf-8")
+        if special:
+            label = re.search(r"<title>(.*?)</title>", text, re.S).group(1).strip()
+        else:
+            label = covered_range(d)
         stamped = stamp_header(text)
         if stamped != text:
             f.write_text(stamped, encoding="utf-8")
@@ -204,7 +210,8 @@ def main():
         )
         rows.append(
             f'<li class="week"><h2><a href="{href}">{label}</a></h2>'
-            + (f"<p class=\"m\">Top 3 this week:</p><ol>{li}</ol>" if li else "")
+            + (f'<p class="m">{d:%B} {d.day}, {d.year}</p>' if special else "")
+            + (f"<p class=\"m\">{'Top 3 to read' if special else 'Top 3 this week'}:</p><ol>{li}</ol>" if li else "")
             + "</li>"
         )
 
