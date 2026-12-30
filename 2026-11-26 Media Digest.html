@@ -72,6 +72,7 @@ html{padding-top:var(--kr-h,56px);scroll-padding-top:calc(var(--kr-h,56px) + 12p
 .kr-dd-btn[aria-current]{font-weight:700}
 .kr-dd-menu{display:none;position:absolute;z-index:40;top:100%;right:-16px;margin-top:10px;min-width:max-content;flex-direction:column;background:var(--kr-bg);border:1px solid var(--kr-fg);padding:6px 0}
 .kr-dd-menu a{padding:7px 16px}
+.kr-first .kr-dd-menu{right:auto;left:-16px}
 .kr-dd.open .kr-dd-menu,html:not(.kr-dd-js) .kr-dd:hover .kr-dd-menu,html:not(.kr-dd-js) .kr-dd:focus-within .kr-dd-menu{display:flex}
 .kr-menu-btn{display:none}
 @media (max-width:760px){
@@ -93,6 +94,7 @@ html{padding-top:var(--kr-h,56px);scroll-padding-top:calc(var(--kr-h,56px) + 12p
   .kr-menu-open .kr-top nav{visibility:visible;opacity:1;transition:opacity .15s}
   .kr-menu-open,.kr-menu-open body{overflow:hidden}
   .kr-has-menu .kr-top nav .kr-dd{border-top:1px solid var(--kr-fg);border-bottom:1px solid var(--kr-fg)}
+  .kr-has-menu .kr-top nav .kr-first{border-bottom:0}
   .kr-has-menu .kr-top nav .kr-dd-btn{display:block;width:100%;text-align:left;padding:14px 0 18px;font-weight:700;letter-spacing:-.035em;cursor:default;color:inherit}
   .kr-has-menu .kr-top nav .kr-dd-btn::after{display:none}
   .kr-has-menu .kr-top nav .kr-dd-menu{display:flex;position:static;margin:0 0 14px;border:0;padding:0 0 0 .6em;font-size:.6em;background:none}
@@ -103,7 +105,13 @@ html{padding-top:var(--kr-h,56px);scroll-padding-top:calc(var(--kr-h,56px) + 12p
 <header class="kr-top">
   <a class="kr-name" href="https://kevinripka.com/">Kevin Ripka</a>
   <nav aria-label="Main" id="kr-nav">
-    <a href="https://kevinripka.com/ai/">AI in Media Education</a>
+    <div class="kr-dd kr-first">
+      <button type="button" class="kr-dd-btn" aria-expanded="false" aria-controls="kr-ai">AI in Media Education</button>
+      <div class="kr-dd-menu" id="kr-ai">
+        <a href="https://kevinripka.com/ai/">The framework</a>
+        <a href="https://kevinripka.com/ai/design/">Learning design with AI</a>
+      </div>
+    </div>
     <a href="https://kevinripka.com/teaching/">Teaching</a>
     <a href="https://kevinripka.com/work/">Work</a>
     <a href="https://kevinripka.com/about/">About</a>
@@ -149,18 +157,20 @@ html{padding-top:var(--kr-h,56px);scroll-padding-top:calc(var(--kr-h,56px) + 12p
     }
   });
   phone.addEventListener('change', function (m) { if (!m.matches) setMenu(false); fit(); });
-  // "AI & Media Updates" dropdown: opens on click; on phones it always stays open
-  var dd = top.querySelector('.kr-dd'), b = dd.querySelector('.kr-dd-btn');
+  // dropdowns: open on click; on phones they always stay open
   root.classList.add('kr-dd-js');
-  function setDd(open) { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open || phone.matches)); }
-  setDd(false);
-  phone.addEventListener('change', function () { setDd(false); });
-  b.addEventListener('click', function () { if (!phone.matches) setDd(!dd.classList.contains('open')); });
-  dd.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); setDd(false); b.focus(); }
+  top.querySelectorAll('.kr-dd').forEach(function (dd) {
+    var b = dd.querySelector('.kr-dd-btn');
+    function setDd(open) { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open || phone.matches)); }
+    setDd(false);
+    phone.addEventListener('change', function () { setDd(false); });
+    b.addEventListener('click', function () { if (!phone.matches) setDd(!dd.classList.contains('open')); });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); setDd(false); b.focus(); }
+    });
+    dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) setDd(false); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
   });
-  dd.addEventListener('focusout', function (e) { if (e.relatedTarget && !dd.contains(e.relatedTarget)) setDd(false); });
-  document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
 })();
 </script>
 <!-- /site-header -->
